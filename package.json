@@ -1,0 +1,23 @@
+{
+  "name": "parchis-online",
+  "version": "1.0.0",
+  "description": "Aplicación de Parchís en línea para 4 jugadores con sincronización en tiempo real",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node start.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "parchis",
+    "juego",
+    "multijugador",
+    "websocket"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "localtunnel": "^2.0.2"
+  }
+}

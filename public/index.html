@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parchís Online - Juego Multijugador</title>
+    <meta name="description" content="Juega Parchís en línea con tus amigos. Partidas de 4 jugadores en tiempo real.">
+    <link rel="stylesheet" href="css/styles.css?v=20260126">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Pantalla de Bienvenida -->
+    <div id="pantalla-bienvenida" class="pantalla activa">
+        <div class="contenedor-bienvenida">
+            <h1 class="titulo-principal">
+                🎲 <span class="gradient-text">Parchís</span> Online 🎲
+            </h1>
+            <p class="subtitulo">Juega con tus amigos en tiempo real</p>
+
+            <div class="formulario-entrada">
+                <div class="campo-form">
+                    <label for="input-nombre">Tu nombre</label>
+                    <input type="text" id="input-nombre" placeholder="Ingresa tu nombre" maxlength="15"
+                        autocomplete="off">
+                </div>
+
+                <div class="campo-form">
+                    <label>Elige tu avatar</label>
+                    <div class="seleccion-avatares" id="seleccion-avatares">
+                        <!-- Avatares se generarán dinámicamente -->
+                    </div>
+                </div>
+
+                <button id="btn-unirse" class="btn-principal" disabled>
+                    Unirse a la Sala
+                </button>
+
+                <div id="mensaje-error" class="mensaje-error oculto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Sala de Espera -->
+    <div id="pantalla-lobby" class="pantalla">
+        <div class="contenedor-lobby">
+            <h2 class="titulo-seccion">Sala de Espera</h2>
+            <p class="info-espera">Esperando a que se unan 4 jugadores...</p>
+
+            <div class="grid-jugadores" id="grid-jugadores">
+                <!-- Jugadores se mostrarán aquí -->
+            </div>
+
+            <div class="contador-jugadores">
+                <span id="contador-jugadores">0/4</span> jugadores conectados
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Juego -->
+    <div id="pantalla-juego" class="pantalla">
+        <div class="contenedor-juego">
+            <!-- Barra superior con información -->
+            <div class="barra-superior">
+                <div class="info-turno">
+                    <span class="label-turno">Turno:</span>
+                    <span id="jugador-turno" class="nombre-turno">-</span>
+                </div>
+
+                <div class="info-dados">
+                    <div class="dado-display" id="dado1-display">?</div>
+                    <div class="dado-display" id="dado2-display">?</div>
+                </div>
+
+                <button id="btn-lanzar-dados" class="btn-dado" disabled>
+                    🎲 Lanzar Dados
+                </button>
+            </div>
+
+            <!-- Contenedor principal del juego -->
+            <div class="contenedor-principal">
+                <!-- Tablero de juego -->
+                <div class="contenedor-tablero">
+                    <canvas id="canvas-tablero" width="800" height="800"></canvas>
+
+                    <div id="notificacion-juego" class="notificacion-juego oculto">
+                        <!-- Notificaciones del juego -->
+                    </div>
+                </div>
+
+                <!-- Panel lateral -->
+                <div class="panel-lateral">
+                    <!-- Lista de jugadores -->
+                    <div class="seccion-jugadores">
+                        <h3>Jugadores</h3>
+                        <div id="lista-jugadores" class="lista-jugadores">
+                            <!-- Lista de jugadores -->
+                        </div>
+                    </div>
+
+                    <!-- Chat -->
+                    <div class="seccion-chat">
+                        <h3>Chat</h3>
+                        <div id="mensajes-chat" class="mensajes-chat">
+                            <!-- Mensajes de chat -->
+                        </div>
+                        <div class="entrada-chat">
+                            <input type="text" id="input-chat" placeholder="Escribe un mensaje..." maxlength="100"
+                                autocomplete="off">
+                            <button id="btn-enviar-chat">📨</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de movimientos -->
+            <div id="panel-movimientos" class="panel-movimientos oculto">
+                <h4>Movimientos disponibles:</h4>
+                <div id="lista-movimientos" class="lista-movimientos">
+                    <!-- Movimientos disponibles -->
+                </div>
+                <button id="btn-pasar-turno" class="btn-pasar">Pasar Turno</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Victoria -->
+    <div id="modal-victoria" class="modal oculto">
+        <div class="modal-contenido">
+            <h2>🎉 ¡Victoria! 🎉</h2>
+            <p id="mensaje-victoria">-</p>
+            <div class="confeti"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/sounds.js?v=20260126"></script>
+    <script src="js/board.js?v=20260126"></script>
+    <script src="js/ui.js?v=20260126"></script>
+    <script src="js/client.js?v=20260126"></script>
+</body>
+
+</html>

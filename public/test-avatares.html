@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Avatares</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f1e;
+            color: white;
+            padding: 20px;
+        }
+
+        .seleccion-avatares {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.75rem;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .avatar-opcion {
+            width: 100%;
+            aspect-ratio: 1;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-opcion:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .avatar-opcion.seleccionado {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        #info {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center;">🧪 Test de Generación de Avatares</h1>
+
+    <div id="info">
+        <p>Estado: <span id="estado">Inicializando...</span></p>
+        <p>Avatar seleccionado: <span id="avatar-sel">Ninguno</span></p>
+    </div>
+
+    <div class="seleccion-avatares" id="seleccion-avatares">
+        <!-- Avatares se generarán aquí -->
+    </div>
+
+    <script>
+        console.log('=== INICIO DEL TEST ===');
+
+        const AVATARES = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮'];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM cargado');
+            document.getElementById('estado').textContent = 'DOM Cargado';
+
+            setTimeout(() => {
+                generarAvatares();
+            }, 100);
+        });
+
+        function generarAvatares() {
+            console.log('🎨 Generando avatares:', AVATARES);
+            document.getElementById('estado').textContent = 'Generando avatares...';
+
+            const contenedor = document.getElementById('seleccion-avatares');
+
+            if (!contenedor) {
+                console.error('❌ No se encontró el contenedor de avatares');
+                document.getElementById('estado').textContent = 'ERROR: No se encontró contenedor';
+                return;
+            }
+
+            console.log('✅ Contenedor encontrado:', contenedor);
+            contenedor.innerHTML = '';
+
+            AVATARES.forEach((avatar, index) => {
+                console.log(`Creando avatar ${index + 1}: ${avatar}`);
+
+                const div = document.createElement('div');
+                div.className = 'avatar-opcion';
+                div.textContent = avatar;
+                div.dataset.avatar = avatar;
+
+                div.addEventListener('click', () => {
+                    // Deseleccionar otros
+                    document.querySelectorAll('.avatar-opcion').forEach(el => {
+                        el.classList.remove('seleccionado');
+                    });
+
+                    // Seleccionar este
+                    div.classList.add('seleccionado');
+                    document.getElementById('avatar-sel').textContent = avatar;
+                    console.log('✅ Avatar seleccionado:', avatar);
+                });
+
+                contenedor.appendChild(div);
+            });
+
+            console.log(`✅ ${AVATARES.length} avatares generados correctamente`);
+            document.getElementById('estado').textContent = `✅ ${AVATARES.length} avatares generados`;
+        }
+    </script>
+</body>
+
+</html>
